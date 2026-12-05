@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="FORJA Academia — musculação, funcional, spinning e pilates. Planos a partir de R$ 89/mês. Agende uma aula experimental gratuita." />
+    <link rel="icon" href="data:," />
+    <title>FORJA Academia — Treine forte, viva melhor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #101013;
+        --bg-2: #17171c;
+        --surface: #1d1d24;
+        --surface-2: #24242e;
+        --ink: #f4f3ef;
+        --ink-soft: #b9b7ae;
+        --line: #2c2c36;
+        --accent: #ff4b26;
+        --accent-ink: #ffffff;
+        --accent-soft: rgba(255, 75, 38, 0.14);
+        --ok: #7bc950;
+        --header-bg: rgba(16, 16, 19, 0.88);
+        --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        color-scheme: dark;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f4f3ef;
+          --bg-2: #eceae4;
+          --surface: #ffffff;
+          --surface-2: #f7f6f2;
+          --ink: #17171c;
+          --ink-soft: #55534d;
+          --line: #ddd9d0;
+          --accent: #e23c17;
+          --accent-soft: rgba(226, 60, 23, 0.1);
+          --header-bg: rgba(244, 243, 239, 0.9);
+          --shadow: 0 18px 40px rgba(30, 25, 20, 0.14);
+          color-scheme: light;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Archivo", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+      h1, h2, .display {
+        font-family: "Anton", "Archivo", sans-serif;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.015em;
+        line-height: 1.02;
+        margin: 0;
+      }
+      .accent { color: var(--accent); }
+
+      /* ---------- Header ---------- */
+      header.site {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--header-bg);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-in { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 0; }
+      .brand {
+        font-family: "Anton", sans-serif; font-size: 1.55rem; letter-spacing: 0.04em;
+        text-decoration: none; display: inline-flex; align-items: baseline; gap: 0.45rem;
+      }
+      .brand small { font-family: "Archivo", sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink-soft); }
+      .brand .dot { color: var(--accent); }
+      nav.main { margin-left: auto; display: flex; align-items: center; gap: 0.25rem; }
+      nav.main a {
+        text-decoration: none; font-weight: 600; font-size: 0.95rem;
+        padding: 0.55rem 0.8rem; border-radius: 8px; min-height: 2.25rem; display: inline-flex; align-items: center;
+      }
+      nav.main a:hover { background: var(--surface-2); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        font-weight: 700; text-decoration: none; border: 0; cursor: pointer;
+        padding: 0.7rem 1.35rem; border-radius: 10px; font-size: 1rem; min-height: 3rem;
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); }
+      .btn-primary:hover { background: #ff5c39; }
+      @media (prefers-color-scheme: light) { .btn-primary:hover { background: #c93310; } }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+      .btn-small { padding: 0.5rem 1rem; min-height: 2.5rem; font-size: 0.92rem; border-radius: 8px; }
+      .menu-btn {
+        display: none; margin-left: auto; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 10px; width: 2.75rem; height: 2.75rem; cursor: pointer; padding: 0;
+        align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+      }
+      .menu-btn span { display: block; width: 20px; height: 2px; background: var(--ink); border-radius: 2px; }
+      @media (max-width: 860px) {
+        .menu-btn { display: inline-flex; }
+        nav.main {
+          display: none; position: absolute; top: 100%; left: 0; right: 0;
+          flex-direction: column; align-items: stretch; gap: 0.15rem;
+          background: var(--bg-2); border-bottom: 1px solid var(--line); padding: 0.75rem 1.25rem 1rem;
+        }
+        nav.main.open { display: flex; }
+        nav.main a { padding: 0.7rem 0.6rem; }
+        nav.main .btn { margin-top: 0.5rem; }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero { position: relative; isolation: isolate; color: #fff; }
+      .hero img.bg {
+        position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
+      }
+      .hero::after {
+        content: ""; position: absolute; inset: 0; z-index: -1;
+        background: linear-gradient(100deg, rgba(8, 8, 10, 0.88) 30%, rgba(8, 8, 10, 0.45) 62%, rgba(8, 8, 10, 0.25));
+      }
+      .hero-in { padding: clamp(4rem, 10vw, 7.5rem) 0 clamp(3.5rem, 8vw, 6rem); max-width: 640px; }
+      .hero .tag {
+        display: inline-block; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+        background: var(--accent); color: #fff; padding: 0.4rem 0.8rem; border-radius: 6px; margin-bottom: 1.2rem;
+      }
+      .hero h1 { font-size: clamp(2.9rem, 8.5vw, 5.2rem); }
+      .hero p { font-size: clamp(1.05rem, 2.4vw, 1.25rem); color: #e8e6e0; max-width: 34rem; margin: 1.2rem 0 1.8rem; }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+      .hero .btn-ghost { border-color: rgba(255,255,255,0.85); color: #fff; }
+      .hero-stats {
+        display: flex; flex-wrap: wrap; gap: 1.5rem 2.75rem; margin-top: 2.75rem;
+        border-top: 1px solid rgba(255,255,255,0.25); padding-top: 1.4rem;
+      }
+      .hero-stats div strong { font-family: "Anton", sans-serif; font-weight: 400; font-size: 1.7rem; display: block; line-height: 1; }
+      .hero-stats div span { font-size: 0.85rem; color: #cfccc4; }
+
+      /* ---------- Ticker ---------- */
+      .ticker { background: var(--accent); color: #fff; overflow: hidden; padding: 0.65rem 0; }
+      .ticker-track {
+        display: flex; gap: 2.5rem; width: max-content; white-space: nowrap;
+        font-family: "Anton", sans-serif; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase;
+        animation: tick 30s linear infinite;
+      }
+      @keyframes tick { to { transform: translateX(-50%); } }
+      @media (prefers-reduced-motion: reduce) {
+        .ticker-track { animation: none; }
+        html { scroll-behavior: auto; }
+      }
+
+      /* ---------- Sections ---------- */
+      section { padding: clamp(3.5rem, 8vw, 5.5rem) 0; }
+      section.alt { background: var(--bg-2); }
+      .sec-head { max-width: 620px; margin-bottom: 2.5rem; }
+      .sec-head h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.7rem; }
+      .sec-head p { color: var(--ink-soft); margin: 0; font-size: 1.05rem; }
+
+      /* Modalidades */
+      .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.1rem; }
+      .mod-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+        display: flex; flex-direction: column;
+      }
+      .mod-card img { height: 170px; width: 100%; object-fit: cover; }
+      .mod-card .body { padding: 1.1rem 1.15rem 1.25rem; }
+      .mod-card h3 { margin: 0 0 0.4rem; font-size: 1.12rem; font-weight: 800; }
+      .mod-card p { margin: 0 0 0.8rem; color: var(--ink-soft); font-size: 0.94rem; }
+      .mod-card .meta { font-size: 0.82rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+
+      /* Sobre */
+      .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+      .about img.photo { border-radius: 16px; width: 100%; height: 100%; max-height: 480px; object-fit: cover; box-shadow: var(--shadow); }
+      .about h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1rem; }
+      .about p { color: var(--ink-soft); margin: 0 0 1rem; }
+      .feat { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: 0.85rem; }
+      .feat li { display: flex; gap: 0.7rem; align-items: flex-start; font-weight: 600; }
+      .feat li svg { flex: none; margin-top: 0.15rem; }
+      @media (max-width: 820px) { .about { grid-template-columns: 1fr; } .about img.photo { max-height: 320px; } }
+
+      /* IMC */
+      .imc { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+      .imc h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.8rem; }
+      .imc .lead { color: var(--ink-soft); margin: 0; }
+      .imc-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; }
+      .imc-box label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.35rem; }
+      .imc-box input {
+        width: 100%; font: inherit; padding: 0.65rem 0.8rem; border-radius: 10px;
+        border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); margin-bottom: 1rem;
+      }
+      .imc-box input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+      .imc-result { margin-top: 1.2rem; border-top: 1px dashed var(--line); padding-top: 1.1rem; display: none; }
+      .imc-result.show { display: block; }
+      .imc-result .num { font-family: "Anton", sans-serif; font-size: 2.6rem; line-height: 1; }
+      .imc-result .cat { font-weight: 800; margin: 0.3rem 0; }
+      .imc-result p { margin: 0; color: var(--ink-soft); font-size: 0.94rem; }
+      .imc-scale { display: flex; height: 10px; border-radius: 6px; overflow: hidden; margin-top: 1rem; }
+      .imc-scale i { display: block; height: 100%; }
+      @media (max-width: 820px) { .imc { grid-template-columns: 1fr; } }
+
+      /* Planos */
+      .toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 4px; margin-bottom: 2.2rem; }
+      .toggle button {
+        border: 0; background: transparent; color: var(--ink-soft); font: inherit; font-weight: 700;
+        padding: 0.5rem 1.2rem; border-radius: 999px; cursor: pointer; min-height: 2.5rem;
+      }
+      .toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+      .toggle .save { font-size: 0.75rem; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: 0.4rem; }
+      .toggle button[aria-pressed="true"] .save { background: rgba(255,255,255,0.25); color: #fff; }
+      .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; align-items: stretch; }
+      .plan {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.7rem 1.5rem;
+        display: flex; flex-direction: column; position: relative;
+      }
+      .plan.featured { border: 2px solid var(--accent); box-shadow: var(--shadow); }
+      .plan .flag {
+        position: absolute; top: -0.85rem; left: 1.5rem; background: var(--accent); color: #fff;
+        font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+        padding: 0.3rem 0.7rem; border-radius: 6px;
+      }
+      .plan h3 { margin: 0 0 0.3rem; font-size: 1.25rem; font-weight: 800; }
+      .plan .desc { color: var(--ink-soft); font-size: 0.93rem; margin: 0 0 1.2rem; }
+      .price { display: flex; align-items: baseline; gap: 0.3rem; margin-bottom: 0.2rem; }
+      .price .cur { font-weight: 700; font-size: 1.05rem; }
+      .price .val { font-family: "Anton", sans-serif; font-size: 3rem; line-height: 1; }
+      .price .per { color: var(--ink-soft); font-weight: 600; }
+      .plan .bill-note { color: var(--ink-soft); font-size: 0.85rem; margin: 0 0 1.3rem; min-height: 1.3em; }
+      .plan ul { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: 0.6rem; font-size: 0.95rem; }
+      .plan ul li { display: flex; gap: 0.55rem; align-items: flex-start; }
+      .plan ul li svg { flex: none; margin-top: 0.2rem; }
+      .plan ul li.off { color: var(--ink-soft); }
+      .plan .btn { margin-top: auto; width: 100%; }
+      .plan .btn-outline { background: transparent; border: 1.5px solid var(--ink); color: var(--ink); }
+      @media (max-width: 900px) { .plans { grid-template-columns: 1fr; max-width: 480px; } }
+
+      /* Horários */
+      .sched { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+      .sched th, .sched td { padding: 0.85rem 1rem; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+      .sched thead th { background: var(--surface-2); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
+      .sched tbody tr:last-child td { border-bottom: 0; }
+      .sched td.time { font-weight: 800; white-space: nowrap; }
+      .sched .tagclass { font-weight: 700; }
+      @media (max-width: 640px) {
+        .sched thead { display: none; }
+        .sched, .sched tbody, .sched tr, .sched td { display: block; width: 100%; }
+        .sched tr { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+        .sched tbody tr:last-child { border-bottom: 0; }
+        .sched td { border: 0; padding: 0.15rem 1rem; }
+        .sched td.time { color: var(--accent); }
+      }
+
+      /* Depoimentos */
+      .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+      .quote { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+      .quote .stars { color: var(--accent); letter-spacing: 0.2em; font-size: 0.95rem; }
+      .quote p { margin: 0; font-size: 1rem; }
+      .quote .who { display: flex; align-items: center; gap: 0.8rem; margin-top: auto; }
+      .avatar {
+        width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff;
+        display: inline-flex; align-items: center; justify-content: center; font-weight: 800; flex: none;
+      }
+      .quote .who strong { display: block; line-height: 1.25; }
+      .quote .who span { color: var(--ink-soft); font-size: 0.85rem; }
+      @media (max-width: 900px) { .quotes { grid-template-columns: 1fr; max-width: 560px; } }
+
+      /* Contato / CTA */
+      .contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+      .contact h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.8rem; }
+      .contact p { color: var(--ink-soft); margin: 0 0 1.5rem; max-width: 30rem; }
+      .info-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; display: grid; gap: 1.1rem; }
+      .info-box div strong { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); margin-bottom: 0.2rem; }
+      .info-box div p { margin: 0; color: var(--ink); font-weight: 600; }
+      @media (max-width: 820px) { .contact { grid-template-columns: 1fr; } }
+
+      footer.site { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; background: var(--bg-2); }
+      .foot-in { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
+      footer.site p { margin: 0; color: var(--ink-soft); font-size: 0.9rem; }
+      .wa-float {
+        position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 60;
+        width: 58px; height: 58px; border-radius: 50%; background: #22c064; color: #fff;
+        display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+        text-decoration: none;
+      }
+      .wa-float:hover { background: #1cab57; }
+
+      /* Conteúdo visível por padrão; a animação de entrada é só um
+         refinamento aplicado via JS quando a seção entra na tela. */
+      @keyframes riseIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      .reveal.in { animation: riseIn 0.55s ease both; }
+      @media (prefers-reduced-motion: reduce) { .reveal.in { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap header-in">
+        <a class="brand" href="#topo">FORJA<span class="dot">.</span> <small>Academia</small></a>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="main" id="mainNav" aria-label="Navegação principal">
+          <a href="#modalidades">Modalidades</a>
+          <a href="#planos">Planos</a>
+          <a href="#horarios">Horários</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#contato">Contato</a>
+          <a class="btn btn-primary btn-small" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20agendar%20uma%20aula%20experimental%20gr%C3%A1tis%20na%20FORJA." target="_blank" rel="noopener">Aula grátis</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="topo">
+      <!-- HERO -->
+      <div class="hero">
+        <img class="bg" src="assets/hero.jpg" alt="Aluna da FORJA levantando barra com pesos em treino de força" />
+        <div class="wrap">
+          <div class="hero-in">
+            <span class="tag">Primeira aula grátis</span>
+            <h1>Forje o seu <span class="accent">melhor corpo</span></h1>
+            <p>Musculação, funcional, spinning e pilates em um só lugar — com professores de verdade, estrutura completa e planos que cabem no bolso.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20agendar%20uma%20aula%20experimental%20gr%C3%A1tis%20na%20FORJA." target="_blank" rel="noopener">Agendar aula grátis</a>
+              <a class="btn btn-ghost" href="#planos">Ver planos</a>
+            </div>
+            <div class="hero-stats">
+              <div><strong>+2.400</strong><span>alunos ativos</span></div>
+              <div><strong>12</strong><span>modalidades</span></div>
+              <div><strong>05h–23h</strong><span>segunda a sábado</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track" id="tickerTrack">
+          <span>Musculação</span><span>✦</span><span>Funcional</span><span>✦</span><span>Spinning</span><span>✦</span><span>Pilates</span><span>✦</span><span>Cross Training</span><span>✦</span><span>Personal Trainer</span><span>✦</span><span>Avaliação física inclusa</span><span>✦</span>
+        </div>
+      </div>
+
+      <!-- MODALIDADES -->
+      <section id="modalidades">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>Modalidades para <span class="accent">todo objetivo</span></h2>
+            <p>Do primeiro treino ao alto rendimento: escolha a aula que combina com a sua rotina e evolua com acompanhamento profissional.</p>
+          </div>
+          <div class="cards">
+            <article class="mod-card reveal">
+              <img src="assets/musculacao.webp" alt="Fileira de halteres em área de pesos livres da academia" loading="lazy" />
+              <div class="body">
+                <h3>Musculação</h3>
+                <p>Área completa de pesos livres e máquinas novas, com ficha de treino montada para o seu objetivo.</p>
+                <span class="meta">Livre · todos os horários</span>
+              </div>
+            </article>
+            <article class="mod-card reveal">
+              <img src="assets/funcional.jpg" alt="Turma em aula de treino funcional com professor" loading="lazy" />
+              <div class="body">
+                <h3>Treino Funcional</h3>
+                <p>Circuitos dinâmicos em grupo para queimar calorias, ganhar condicionamento e sair da rotina.</p>
+                <span class="meta">Seg a Sex · 7h, 12h e 19h</span>
+              </div>
+            </article>
+            <article class="mod-card reveal">
+              <img src="assets/spinning.webp" alt="Aula de spinning com alunos pedalando em bikes indoor" loading="lazy" />
+              <div class="body">
+                <h3>Spinning</h3>
+                <p>Pedale no ritmo da música com instrutores que puxam o seu melhor em cada aula de 45 minutos.</p>
+                <span class="meta">Seg a Sáb · 6h30 e 18h30</span>
+              </div>
+            </article>
+            <article class="mod-card reveal">
+              <img src="assets/pilates.jpg" alt="Alunas em aula de pilates e alongamento em estúdio claro" loading="lazy" />
+              <div class="body">
+                <h3>Pilates &amp; Alongamento</h3>
+                <p>Postura, flexibilidade e core forte com turmas reduzidas e atenção individual em cada movimento.</p>
+                <span class="meta">Ter e Qui · 8h e 17h</span>
+              </div>
+            </article>
+            <article class="mod-card reveal">
+              <img src="assets/personal.jpg" alt="Personal trainer auxiliando aluna em exercício com halteres" loading="lazy" />
+              <div class="body">
+                <h3>Personal Trainer</h3>
+                <p>Treino 100% individual, com avaliação física, plano alimentar orientado e metas acompanhadas de perto.</p>
+                <span class="meta">Horário agendado</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOBRE -->
+      <section class="alt" id="sobre">
+        <div class="wrap about">
+          <img class="photo reveal" src="assets/estrutura.webp" alt="Interior da FORJA com bancos e fileira de halteres organizados" loading="lazy" />
+          <div class="reveal">
+            <h2>Estrutura de academia grande, <span class="accent">preço de bairro</span></h2>
+            <p>São mais de 1.200 m² pensados para você treinar sem esperar equipamento e sem pagar caro por isso. Ambiente climatizado, vestiários com chuveiro e uma equipe que conhece você pelo nome.</p>
+            <ul class="feat">
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#ff4b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Avaliação física e ficha de treino inclusas em todos os planos</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#ff4b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Professores formados em todos os horários de pico</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#ff4b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Sem taxa de matrícula e sem fidelidade escondida</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#ff4b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> App do aluno para acompanhar evolução e reservar aulas</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- IMC -->
+      <section id="imc">
+        <div class="wrap imc">
+          <div class="reveal">
+            <h2>Calcule seu <span class="accent">IMC</span></h2>
+            <p class="lead">O Índice de Massa Corporal é um primeiro passo para entender onde você está. Na avaliação física gratuita, nossa equipe monta o plano ideal para o seu objetivo — ganhar massa, perder peso ou só ter mais disposição.</p>
+          </div>
+          <form class="imc-box reveal" id="imcForm" novalidate>
+            <label for="peso">Peso (kg)</label>
+            <input id="peso" name="peso" type="number" inputmode="decimal" min="20" max="400" step="0.1" placeholder="Ex.: 78" required />
+            <label for="altura">Altura (m)</label>
+            <input id="altura" name="altura" type="number" inputmode="decimal" min="0.5" max="2.6" step="0.01" placeholder="Ex.: 1,75" required />
+            <button class="btn btn-primary" type="submit" style="width:100%">Calcular meu IMC</button>
+            <div class="imc-result" id="imcResult" role="status">
+              <div class="num" id="imcNum">—</div>
+              <p class="cat" id="imcCat">—</p>
+              <p id="imcMsg">—</p>
+              <div class="imc-scale" aria-hidden="true">
+                <i style="width:22%;background:#4aa8e0"></i>
+                <i style="width:26%;background:#7bc950"></i>
+                <i style="width:22%;background:#f2b134"></i>
+                <i style="width:30%;background:#e2483d"></i>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- PLANOS -->
+      <section class="alt" id="planos">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>Planos sem <span class="accent">pegadinha</span></h2>
+            <p>Preço fechado, sem taxa de matrícula. No plano anual, você ainda pode pausar por até 30 dias no ano.</p>
+          </div>
+          <div class="toggle reveal" role="group" aria-label="Período de pagamento">
+            <button type="button" id="btnMensal" aria-pressed="true">Mensal</button>
+            <button type="button" id="btnAnual" aria-pressed="false">Anual <span class="save">até −27%</span></button>
+          </div>
+          <div class="plans">
+            <article class="plan reveal">
+              <h3>Start</h3>
+              <p class="desc">Para quem está começando e quer o essencial bem feito.</p>
+              <div class="price"><span class="cur">R$</span><span class="val" data-mensal="119" data-anual="89">119</span><span class="per">/mês</span></div>
+              <p class="bill-note" data-note>pagamento mês a mês</p>
+              <ul>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#ff4b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Musculação em horário livre</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#ff4b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Avaliação física inicial</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#ff4b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Vestiários com chuveiro</li>
+                <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg> Aulas coletivas</li>
+                <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg> Trazer um convidado</li>
+              </ul>
+              <a class="btn btn-outline" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20Start%20da%20FORJA." target="_blank" rel="noopener">Quero o Start</a>
+            </article>
+            <article class="plan featured reveal">
+              <span class="flag">Mais escolhido</span>
+              <h3>Pro</h3>
+              <p class="desc">Todas as modalidades e a liberdade de treinar com quem você gosta.</p>
+              <div class="price"><span class="cur">R$</span><span class="val" data-mensal="149" data-anual="109">149</span><span class="per">/mês</span></div>
+              <p class="bill-note" data-note>pagamento mês a mês</p>
+              <ul>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#ff4b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Tudo do plano Start</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#ff4b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Todas as aulas coletivas</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#ff4b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Reavaliação física a cada 3 meses</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#ff4b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> 1 convidado por mês</li>
+                <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg> Sessões de personal trainer</li>
+              </ul>
+              <a class="btn btn-primary" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20Pro%20da%20FORJA." target="_blank" rel="noopener">Quero o Pro</a>
+            </article>
+            <article class="plan reveal">
+              <h3>Elite</h3>
+              <p class="desc">Acompanhamento máximo para quem quer resultado rápido e consistente.</p>
+              <div class="price"><span class="cur">R$</span><span class="val" data-mensal="229" data-anual="169">229</span><span class="per">/mês</span></div>
+              <p class="bill-note" data-note>pagamento mês a mês</p>
+              <ul>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#ff4b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Tudo do plano Pro</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#ff4b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> 4 sessões de personal por mês</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#ff4b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Orientação nutricional mensal</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#ff4b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Convidados ilimitados aos sábados</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#ff4b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Pausa de até 30 dias no plano anual</li>
+              </ul>
+              <a class="btn btn-outline" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20Elite%20da%20FORJA." target="_blank" rel="noopener">Quero o Elite</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- HORÁRIOS -->
+      <section id="horarios">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>Grade de <span class="accent">aulas</span></h2>
+            <p>A musculação fica aberta das 05h às 23h. Confira os horários das aulas coletivas e reserve pelo app do aluno.</p>
+          </div>
+          <table class="sched reveal">
+            <thead>
+              <tr><th scope="col">Horário</th><th scope="col">Segunda</th><th scope="col">Terça</th><th scope="col">Quarta</th><th scope="col">Quinta</th><th scope="col">Sexta</th><th scope="col">Sábado</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="time">06h30</td><td class="tagclass">Spinning</td><td>Funcional</td><td class="tagclass">Spinning</td><td>Funcional</td><td class="tagclass">Spinning</td><td>Funcional</td></tr>
+              <tr><td class="time">08h00</td><td>Pilates</td><td class="tagclass">Pilates</td><td>Alongamento</td><td class="tagclass">Pilates</td><td>Alongamento</td><td class="tagclass">Cross Training</td></tr>
+              <tr><td class="time">12h15</td><td>Funcional</td><td>Cross Training</td><td>Funcional</td><td>Cross Training</td><td>Funcional</td><td>—</td></tr>
+              <tr><td class="time">18h30</td><td class="tagclass">Spinning</td><td>Funcional</td><td class="tagclass">Spinning</td><td>Funcional</td><td class="tagclass">Spinning</td><td>—</td></tr>
+              <tr><td class="time">19h30</td><td>Cross Training</td><td class="tagclass">Spinning</td><td>Cross Training</td><td class="tagclass">Spinning</td><td>Cross Training</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- DEPOIMENTOS -->
+      <section class="alt" id="depoimentos">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>Quem treina, <span class="accent">recomenda</span></h2>
+            <p>Histórias reais de alunos que começaram exatamente onde você está agora.</p>
+          </div>
+          <div class="quotes">
+            <article class="quote reveal">
+              <div class="stars" aria-label="Avaliação 5 de 5">★★★★★</div>
+              <p>“Perdi 14 kg em oito meses. O diferencial é a ficha de treino de verdade: a cada reavaliação, o professor ajusta tudo. Nunca fiquei perdido na academia.”</p>
+              <div class="who"><span class="avatar" aria-hidden="true">RM</span><div><strong>Rafael Mendes</strong><span>Aluno há 1 ano · Plano Pro</span></div></div>
+            </article>
+            <article class="quote reveal">
+              <div class="stars" aria-label="Avaliação 5 de 5">★★★★★</div>
+              <p>“Eu tinha vergonha de academia grande. Aqui as turmas de pilates são pequenas, a professora corrige cada movimento e o ambiente é super acolhedor.”</p>
+              <div class="who"><span class="avatar" aria-hidden="true">CS</span><div><strong>Camila Santos</strong><span>Aluna há 8 meses · Plano Pro</span></div></div>
+            </article>
+            <article class="quote reveal">
+              <div class="stars" aria-label="Avaliação 5 de 5">★★★★★</div>
+              <p>“Treino às 5h30 antes do trabalho e nunca esperei equipamento. Estrutura de rede grande com preço justo — cancelei minha antiga academia na primeira semana.”</p>
+              <div class="who"><span class="avatar" aria-hidden="true">FO</span><div><strong>Felipe Oliveira</strong><span>Aluno há 2 anos · Plano Elite</span></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <section id="contato">
+        <div class="wrap contact">
+          <div class="reveal">
+            <h2>Bora treinar? <span class="accent">A primeira aula é grátis</span></h2>
+            <p>Chame no WhatsApp, agende seu horário e venha conhecer a estrutura sem compromisso. Traga só roupa de treino e uma garrafa de água — o resto é com a gente.</p>
+            <a class="btn btn-primary" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20agendar%20uma%20aula%20experimental%20gr%C3%A1tis%20na%20FORJA." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          </div>
+          <div class="info-box reveal">
+            <div><strong>Endereço</strong><p>Av. das Palmeiras, 1250 — Centro</p></div>
+            <div><strong>Horário de funcionamento</strong><p>Seg a Sex: 05h às 23h · Sábado: 07h às 20h · Domingo: 08h às 14h</p></div>
+            <div><strong>Telefone / WhatsApp</strong><p>(11) 99999-9999</p></div>
+            <div><strong>E-mail</strong><p>contato@forjaacademia.com.br</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap foot-in">
+        <a class="brand" href="#topo" style="font-size:1.25rem">FORJA<span class="dot">.</span> <small>Academia</small></a>
+        <p>© 2026 FORJA Academia — Todos os direitos reservados.</p>
+        <p>Modelo de site para academias · Desenvolvido por Vinícius Almendanha de Souza</p>
+      </div>
+    </footer>
+
+    <a class="wa-float" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20a%20FORJA." target="_blank" rel="noopener" aria-label="Falar com a FORJA no WhatsApp">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.2-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.16-8.11 4.47 0 8.11 3.64 8.11 8.11 0 4.47-3.64 8.12-8.11 8.12zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.13-.16.24-.63.79-.77.97-.14.18-.28.2-.53.08-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.69-.14-.24-.02-.38.11-.5.11-.11.24-.28.37-.43.12-.14.16-.24.24-.41.08-.16.04-.31-.02-.43-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.46c-.16 0-.43.06-.65.29-.22.22-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.44-.59 1.76-1.14.32-.55.32-1.02.22-1.14-.1-.11-.22-.18-.46-.3z"/></svg>
+    </a>
+
+    <script>
+      // Menu mobile
+      var menuBtn = document.getElementById('menuBtn');
+      var mainNav = document.getElementById('mainNav');
+      menuBtn.addEventListener('click', function () {
+        var open = mainNav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      });
+      mainNav.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mainNav.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Ticker: duplica o conteúdo para o loop contínuo
+      var track = document.getElementById('tickerTrack');
+      track.innerHTML += track.innerHTML;
+
+      // Calculadora de IMC
+      document.getElementById('imcForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var peso = parseFloat(String(document.getElementById('peso').value).replace(',', '.'));
+        var altura = parseFloat(String(document.getElementById('altura').value).replace(',', '.'));
+        var result = document.getElementById('imcResult');
+        var num = document.getElementById('imcNum');
+        var cat = document.getElementById('imcCat');
+        var msg = document.getElementById('imcMsg');
+        if (!peso || !altura || peso < 20 || peso > 400 || altura < 0.5 || altura > 2.6) {
+          num.textContent = 'Ops!';
+          cat.textContent = 'Confira os valores digitados';
+          msg.textContent = 'Informe um peso entre 20 e 400 kg e uma altura entre 0,50 e 2,60 m para calcular.';
+          result.classList.add('show');
+          return;
+        }
+        var imc = peso / (altura * altura);
+        var categoria, mensagem;
+        if (imc < 18.5) {
+          categoria = 'Abaixo do peso';
+          mensagem = 'Um treino de força com acompanhamento pode ajudar você a ganhar massa muscular com saúde. Agende sua avaliação gratuita.';
+        } else if (imc < 25) {
+          categoria = 'Peso ideal';
+          mensagem = 'Você está na faixa considerada saudável. Bora manter o ritmo e evoluir em força e condicionamento com a gente.';
+        } else if (imc < 30) {
+          categoria = 'Sobrepeso';
+          mensagem = 'Nada que treino consistente e boa orientação não resolvam. Nossas aulas coletivas são um ótimo ponto de partida.';
+        } else {
+          categoria = 'Obesidade';
+          mensagem = 'O primeiro passo é o mais importante — e você não precisa dar ele sozinho. Nossa equipe monta um plano gradual e seguro para você.';
+        }
+        num.textContent = imc.toFixed(1).replace('.', ',');
+        cat.textContent = categoria;
+        msg.textContent = mensagem;
+        result.classList.add('show');
+      });
+
+      // Alternância de planos mensal / anual
+      var btnMensal = document.getElementById('btnMensal');
+      var btnAnual = document.getElementById('btnAnual');
+      function setBilling(anual) {
+        btnMensal.setAttribute('aria-pressed', anual ? 'false' : 'true');
+        btnAnual.setAttribute('aria-pressed', anual ? 'true' : 'false');
+        document.querySelectorAll('.plan .val').forEach(function (el) {
+          el.textContent = anual ? el.getAttribute('data-anual') : el.getAttribute('data-mensal');
+        });
+        document.querySelectorAll('[data-note]').forEach(function (el) {
+          el.textContent = anual ? 'no plano anual (12 meses)' : 'pagamento mês a mês';
+        });
+      }
+      btnMensal.addEventListener('click', function () { setBilling(false); });
+      btnAnual.addEventListener('click', function () { setBilling(true); });
+
+      // Revelação suave ao rolar
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+      }
+    </script>
+  </body>
+</html>
