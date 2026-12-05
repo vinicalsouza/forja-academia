@@ -6,7 +6,7 @@ Site demonstrativo para academia, criado como projeto de portfólio.
 
 ## 🔗 Demonstração ao vivo
 
-[https://muse.ai/s/site-academia-demo-qxr6xpx0xkcyxuxmc/n7BXT7Vw66wQugb010gqoIWeyFAbSI21OmuGu2qcX88](https://muse.ai/s/site-academia-demo-qxr6xpx0xkcyxuxmc/n7BXT7Vw66wQugb010gqoIWeyFAbSI21OmuGu2qcX88)
+[https://vinicalsouza.github.io/forja-academia/](https://vinicalsouza.github.io/forja-academia/)
 
 ## 📅 Data
 
