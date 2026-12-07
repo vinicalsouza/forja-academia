@@ -19,9 +19,10 @@
         --ink: #f4f3ef;
         --ink-soft: #b9b7ae;
         --line: #2c2c36;
-        --accent: #ff4b26;
+        --accent: #ff5f36;
+        --accent-solid: #d63a15;
         --accent-ink: #ffffff;
-        --accent-soft: rgba(255, 75, 38, 0.14);
+        --accent-soft: rgba(255, 95, 54, 0.14);
         --ok: #7bc950;
         --header-bg: rgba(16, 16, 19, 0.88);
         --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
@@ -36,8 +37,9 @@
           --ink: #17171c;
           --ink-soft: #55534d;
           --line: #ddd9d0;
-          --accent: #e23c17;
-          --accent-soft: rgba(226, 60, 23, 0.1);
+          --accent: #c22f10;
+          --accent-solid: #c22f10;
+          --accent-soft: rgba(194, 47, 16, 0.1);
           --header-bg: rgba(244, 243, 239, 0.9);
           --shadow: 0 18px 40px rgba(30, 25, 20, 0.14);
           color-scheme: light;
@@ -94,7 +96,7 @@
         transition: transform 0.15s ease, background 0.15s ease;
       }
       .btn:active { transform: scale(0.98); }
-      .btn-primary { background: var(--accent); color: var(--accent-ink); }
+      .btn-primary { background: var(--accent-solid); color: var(--accent-ink); }
       .btn-primary:hover { background: #ff5c39; }
       @media (prefers-color-scheme: light) { .btn-primary:hover { background: #c93310; } }
       .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
@@ -129,7 +131,7 @@
       .hero-in { padding: clamp(4rem, 10vw, 7.5rem) 0 clamp(3.5rem, 8vw, 6rem); max-width: 640px; }
       .hero .tag {
         display: inline-block; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
-        background: var(--accent); color: #fff; padding: 0.4rem 0.8rem; border-radius: 6px; margin-bottom: 1.2rem;
+        background: var(--accent-solid); color: #fff; padding: 0.4rem 0.8rem; border-radius: 6px; margin-bottom: 1.2rem;
       }
       .hero h1 { font-size: clamp(2.9rem, 8.5vw, 5.2rem); }
       .hero p { font-size: clamp(1.05rem, 2.4vw, 1.25rem); color: #e8e6e0; max-width: 34rem; margin: 1.2rem 0 1.8rem; }
@@ -143,7 +145,7 @@
       .hero-stats div span { font-size: 0.85rem; color: #cfccc4; }
 
       /* ---------- Ticker ---------- */
-      .ticker { background: var(--accent); color: #fff; overflow: hidden; padding: 0.65rem 0; }
+      .ticker { background: var(--accent-solid); color: #fff; overflow: hidden; padding: 0.65rem 0; }
       .ticker-track {
         display: flex; gap: 2.5rem; width: max-content; white-space: nowrap;
         font-family: "Anton", sans-serif; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase;
@@ -210,7 +212,7 @@
         border: 0; background: transparent; color: var(--ink-soft); font: inherit; font-weight: 700;
         padding: 0.5rem 1.2rem; border-radius: 999px; cursor: pointer; min-height: 2.5rem;
       }
-      .toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+      .toggle button[aria-pressed="true"] { background: var(--accent-solid); color: #fff; }
       .toggle .save { font-size: 0.75rem; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: 0.4rem; }
       .toggle button[aria-pressed="true"] .save { background: rgba(255,255,255,0.25); color: #fff; }
       .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; align-items: stretch; }
@@ -220,7 +222,7 @@
       }
       .plan.featured { border: 2px solid var(--accent); box-shadow: var(--shadow); }
       .plan .flag {
-        position: absolute; top: -0.85rem; left: 1.5rem; background: var(--accent); color: #fff;
+        position: absolute; top: -0.85rem; left: 1.5rem; background: var(--accent-solid); color: #fff;
         font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
         padding: 0.3rem 0.7rem; border-radius: 6px;
       }
@@ -262,7 +264,7 @@
       .quote p { margin: 0; font-size: 1rem; }
       .quote .who { display: flex; align-items: center; gap: 0.8rem; margin-top: auto; }
       .avatar {
-        width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff;
+        width: 44px; height: 44px; border-radius: 50%; background: var(--accent-solid); color: #fff;
         display: inline-flex; align-items: center; justify-content: center; font-weight: 800; flex: none;
       }
       .quote .who strong { display: block; line-height: 1.25; }
@@ -283,11 +285,11 @@
       footer.site p { margin: 0; color: var(--ink-soft); font-size: 0.9rem; }
       .wa-float {
         position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 60;
-        width: 58px; height: 58px; border-radius: 50%; background: #22c064; color: #fff;
+        width: 58px; height: 58px; border-radius: 50%; background: #188847; color: #fff;
         display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,0,0,0.35);
         text-decoration: none;
       }
-      .wa-float:hover { background: #1cab57; }
+      .wa-float:hover { background: #146c3a; }
 
       /* Conteúdo visível por padrão; a animação de entrada é só um
          refinamento aplicado via JS quando a seção entra na tela. */
